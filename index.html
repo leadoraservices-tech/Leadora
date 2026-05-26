@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leadora — Siti Web Professionali</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#0f1115;
+      color:#f5f5f5;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+      background:
+      radial-gradient(circle at top left,#1e2533 0%,transparent 35%),
+      radial-gradient(circle at bottom right,#2f1b48 0%,transparent 35%),
+      #0f1115;
+    }
+
+    .card{
+      width:100%;
+      max-width:700px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      padding:50px;
+      backdrop-filter: blur(12px);
+      box-shadow:0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .logo{
+      font-size:2.5rem;
+      font-weight:700;
+      margin-bottom:15px;
+      letter-spacing:-1px;
+    }
+
+    .logo span{
+      color:#8b5cf6;
+    }
+
+    .subtitle{
+      color:#b8bcc8;
+      line-height:1.7;
+      margin-bottom:40px;
+      font-size:1.05rem;
+    }
+
+    .question{
+      margin-bottom:28px;
+    }
+
+    .question h3{
+      margin-bottom:14px;
+      font-size:1rem;
+      color:#ffffff;
+    }
+
+    .buttons{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 22px;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      transition:0.25s;
+    }
+
+    .yes{
+      background:#8b5cf6;
+      color:white;
+    }
+
+    .yes:hover{
+      background:#7347d8;
+    }
+
+    .no{
+      background:#232632;
+      color:#d2d5dd;
+    }
+
+    .no:hover{
+      background:#2e3342;
+    }
+
+    #mainSite{
+      display:none;
+    }
+
+    section{
+      padding:110px 8%;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    .section-title{
+      font-size:2.5rem;
+      margin-bottom:25px;
+      line-height:1.2;
+      max-width:900px;
+    }
+
+    .section-text{
+      color:#b8bcc8;
+      line-height:1.9;
+      max-width:900px;
+      font-size:1.05rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .box{
+      background:#171a22;
+      padding:30px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .box h3{
+      margin-bottom:15px;
+      font-size:1.2rem;
+    }
+
+    .box p{
+      color:#b8bcc8;
+      line-height:1.7;
+    }
+
+    .highlight{
+      color:#8b5cf6;
+      font-weight:600;
+    }
+
+    .cta{
+      text-align:center;
+      background:linear-gradient(135deg,#1b1f2c,#241736);
+    }
+
+    .cta a{
+      display:inline-block;
+      margin-top:30px;
+      padding:16px 32px;
+      border-radius:14px;
+      background:#8b5cf6;
+      font-weight:600;
+      transition:0.25s;
+    }
+
+    .cta a:hover{
+      background:#7347d8;
+    }
+
+    footer{
+      padding:40px;
+      text-align:center;
+      color:#8b90a0;
+      font-size:0.95rem;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    @media(max-width:768px){
+
+      .card{
+        padding:35px;
+      }
+
+      .section-title{
+        font-size:2rem;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="hero" id="intro">
+
+  <div class="card">
+
+    <div class="logo">
+      Lea<span>dora</span>
+    </div>
+
+    <p class="subtitle">
+      Soluzioni web moderne per professionisti, attività locali e aziende.
+      Nessun abbonamento obbligatorio. Nessuna complessità inutile.
+    </p>
+
+    <div class="question">
+      <h3>Cerchi un servizio affidabile, professionale e conveniente?</h3>
+
+      <div class="buttons">
+        <button class="btn yes" onclick="openSite()">Sì</button>
+        <button class="btn no">Sto solo guardando</button>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>Vuoi un sito moderno senza costi mensili continui?</h3>
+
+      <div class="buttons">
+        <button class="btn yes" onclick="openSite()">Assolutamente sì</button>
+        <button class="btn no">Non saprei</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="mainSite">
+
+  <section>
+
+    <h1 class="section-title">
+      Un sito web oggi non è più un optional.
+      È immagine, credibilità e presenza professionale.
+    </h1>
+
+    <p class="section-text">
+      Oggi clienti e aziende cercano tutto online.
+      Un sito web professionale trasmette affidabilità, autorevolezza e attenzione ai dettagli.
+      Per molti professionisti rappresenta anche uno <span class="highlight">status professionale</span>:
+      dimostra presenza, organizzazione e modernità.
+      <br><br>
+      Leadora realizza siti statici moderni e veloci progettati per valorizzare attività locali,
+      studi professionali e imprese senza vincoli inutili o abbonamenti continui.
+    </p>
+
+  </section>
+
+  <section>
+
+    <h2 class="section-title">
+      Ogni dettaglio viene studiato con precisione
+    </h2>
+
+    <p class="section-text">
+      Un sito efficace non è soltanto “bello”.
+      Colori, struttura, leggibilità e velocità influenzano il modo in cui le persone percepiscono un’attività.
+      <br><br>
+      Nel marketing visivo alcuni colori vengono associati a sensazioni precise:
+      il rosso e il giallo, ad esempio, sono spesso collegati al mondo del food
+      perché trasmettono energia, attenzione e immediatezza.
+      <br><br>
+      Leadora applica lo stesso principio:
+      ogni progetto viene adattato al settore del cliente per creare una presenza online coerente,
+      professionale e riconoscibile.
+    </p>
+
+    <div class="grid">
+
+      <div class="box">
+        <h3>Velocità</h3>
+        <p>
+          Siti statici ottimizzati per caricamenti rapidi su smartphone e desktop.
+        </p>
+      </div>
+
+      <div class="box">
+        <h3>Professionalità</h3>
+        <p>
+          Design pulito, moderno e pensato per valorizzare il brand del cliente.
+        </p>
+      </div>
+
+      <div class="box">
+        <h3>Nessun Abbonamento</h3>
+        <p>
+          Il sito rimane di proprietà del cliente senza canoni obbligatori mensili.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <h2 class="section-title">
+      Semplicità, chiarezza ed efficienza
+    </h2>
+
+    <p class="section-text">
+      Molti servizi web oggi impongono costi continui e piattaforme complicate.
+      Leadora nasce con un approccio diverso:
+      realizzare siti professionali essenziali, veloci e durevoli,
+      mantenendo il processo semplice sia per il cliente che per il pubblico finale.
+      <br><br>
+      Ogni progetto viene sviluppato per essere intuitivo, elegante e facilmente consultabile da qualsiasi dispositivo.
+    </p>
+
+  </section>
+
+  <section class="cta">
+
+    <h2 class="section-title">
+      Vuoi vedere una demo personalizzata per la tua attività?
+    </h2>
+
+    <p class="section-text">
+      Possiamo preparare una versione dimostrativa del tuo futuro sito web già online e funzionante.
+    </p>
+
+    <a href="mailto:contatti@leadora.it">
+      Contatta Leadora
+    </a>
+
+  </section>
+
+  <footer>
+    © 2026 Leadora — Soluzioni Web Professionali
+  </footer>
+
+</div>
+
+<script>
+
+  function openSite(){
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('mainSite').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+</script>
+
+</body>
+</html>
