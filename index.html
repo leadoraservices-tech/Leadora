@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leadora — Siti Web Premium</title>
+  <title>Leadora — Presenza Digitale Premium</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,7 +19,6 @@
       font-family:'Inter',sans-serif;
       background:#0f1115;
       color:#f5f5f5;
-      overflow-x:hidden;
     }
 
     a{
@@ -41,121 +40,26 @@
 
     .card{
       width:100%;
-      max-width:700px;
+      max-width:720px;
       background:rgba(255,255,255,0.04);
       border:1px solid rgba(255,255,255,0.08);
       border-radius:24px;
       padding:50px;
       backdrop-filter: blur(12px);
-      box-shadow:0 20px 60px rgba(0,0,0,0.35);
     }
 
     .logo{
       font-size:2.5rem;
       font-weight:700;
-      margin-bottom:15px;
-      letter-spacing:-1px;
+      margin-bottom:10px;
     }
 
-    .logo span{
-      color:#8b5cf6;
-    }
+    .logo span{color:#8b5cf6;}
 
     .subtitle{
       color:#b8bcc8;
-      line-height:1.7;
-      margin-bottom:40px;
-      font-size:1.05rem;
-    }
-
-    .question{
-      margin-bottom:28px;
-    }
-
-    .question h3{
-      margin-bottom:14px;
-      font-size:1rem;
-      color:#ffffff;
-    }
-
-    .buttons{
-      display:flex;
-      gap:14px;
-      flex-wrap:wrap;
-    }
-
-    .btn{
-      padding:12px 22px;
-      border-radius:12px;
-      border:none;
-      cursor:pointer;
-      font-weight:600;
-      transition:0.25s;
-    }
-
-    .yes{
-      background:#8b5cf6;
-      color:white;
-    }
-
-    .yes:hover{
-      background:#7347d8;
-    }
-
-    .no{
-      background:#232632;
-      color:#d2d5dd;
-    }
-
-    .no:hover{
-      background:#2e3342;
-    }
-
-    #mainSite{
-      display:none;
-    }
-
-    section{
-      padding:110px 8%;
-      border-top:1px solid rgba(255,255,255,0.05);
-    }
-
-    .section-title{
-      font-size:2.5rem;
-      margin-bottom:25px;
-      line-height:1.2;
-      max-width:900px;
-    }
-
-    .section-text{
-      color:#b8bcc8;
-      line-height:1.9;
-      max-width:900px;
-      font-size:1.05rem;
-    }
-
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-      gap:25px;
-      margin-top:50px;
-    }
-
-    .box{
-      background:#171a22;
-      padding:30px;
-      border-radius:20px;
-      border:1px solid rgba(255,255,255,0.06);
-    }
-
-    .box h3{
-      margin-bottom:15px;
-      font-size:1.2rem;
-    }
-
-    .box p{
-      color:#b8bcc8;
-      line-height:1.7;
+      margin-bottom:35px;
+      line-height:1.6;
     }
 
     .highlight{
@@ -163,41 +67,43 @@
       font-weight:600;
     }
 
+    .btn{
+      display:inline-block;
+      padding:14px 22px;
+      border-radius:14px;
+      background:#8b5cf6;
+      color:white;
+      font-weight:600;
+      margin-top:10px;
+    }
+
+    section{
+      padding:110px 8%;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    .title{
+      font-size:2.4rem;
+      max-width:900px;
+      margin-bottom:20px;
+    }
+
+    .text{
+      color:#b8bcc8;
+      max-width:900px;
+      line-height:1.8;
+    }
+
     .cta{
       text-align:center;
       background:linear-gradient(135deg,#1b1f2c,#241736);
     }
 
-    .cta a{
-      display:inline-block;
-      margin-top:30px;
-      padding:16px 32px;
-      border-radius:14px;
-      background:#8b5cf6;
-      font-weight:600;
-      transition:0.25s;
-    }
-
-    .cta a:hover{
-      background:#7347d8;
-    }
-
     footer{
-      padding:40px;
       text-align:center;
-      color:#8b90a0;
-      font-size:0.95rem;
-      border-top:1px solid rgba(255,255,255,0.05);
-    }
-
-    @media(max-width:768px){
-      .card{
-        padding:35px;
-      }
-
-      .section-title{
-        font-size:2rem;
-      }
+      padding:40px;
+      color:#888;
+      font-size:0.9rem;
     }
   </style>
 </head>
@@ -213,138 +119,89 @@
     </div>
 
     <p class="subtitle">
-      Siti web statici premium per attività locali e professionisti.
-      <br><br>
-      <span class="highlight">Nessun canone mensile. Nessuna piattaforma complessa. Solo presenza digitale ad alto impatto.</span>
+      Presenza digitale premium per attività locali e professionisti.<br><br>
+      <span class="highlight">
+        Nessun abbonamento. Nessuna complessità. Solo siti web che valorizzano il tuo business.
+      </span>
     </p>
 
-    <div class="question">
-      <h3>Cerchi un sito che renda la tua attività più premium online?</h3>
-
-      <div class="buttons">
-        <button class="btn yes" onclick="openSite()">Sì</button>
-        <button class="btn no">Sto solo guardando</button>
-      </div>
-    </div>
-
-    <div class="question">
-      <h3>Vuoi un sito moderno senza costi mensili continui?</h3>
-
-      <div class="buttons">
-        <button class="btn yes" onclick="openSite()">Assolutamente sì</button>
-        <button class="btn no">Non saprei</button>
-      </div>
-    </div>
+    <a href="#" class="btn" onclick="openSite()">Scopri Leadora</a>
 
   </div>
 
 </div>
 
-<div id="mainSite">
+<div id="mainSite" style="display:none;">
 
   <section>
 
-    <h1 class="section-title">
-      Il tuo sito non deve essere “un servizio”.
-      Deve essere la tua presenza digitale.
+    <h1 class="title">
+      Il tuo sito non è un servizio tecnico.<br>
+      È la tua immagine online.
     </h1>
 
-    <p class="section-text">
-      Oggi la prima impressione di qualsiasi attività avviene online.
-      Un sito web non è più un optional, ma uno strumento di credibilità immediata.
+    <p class="text">
+      Leadora crea siti statici premium progettati per attività locali e professionisti.
+      L’obiettivo è semplice: trasmettere credibilità immediata.
       <br><br>
-      Leadora crea siti statici premium progettati per attività locali e professionisti che vogliono distinguersi online.
-      <br><br>
-      Nessun sistema complesso, nessun abbonamento nascosto, nessuna piattaforma da gestire.
-      Solo design moderno, velocità estrema e una cosa sola: <span class="highlight">credibilità immediata</span>.
+      Nessun abbonamento, nessuna piattaforma complicata.
+      Solo design moderno e performance elevate.
     </p>
 
   </section>
 
   <section>
 
-    <h2 class="section-title">
-      Ogni dettaglio comunica qualcosa
+    <h2 class="title">
+      Cosa ottieni
     </h2>
 
-    <p class="section-text">
-      Un sito efficace non è solo estetica.
-      È percezione, fiducia e posizionamento del brand.
-      <br><br>
-      Colori, spazi, tipografia e struttura influenzano direttamente il modo in cui un cliente percepisce un’attività.
-      <br><br>
-      Leadora adatta ogni progetto al settore specifico per creare una presenza online coerente, elegante e riconoscibile.
-    </p>
-
-    <div class="grid">
-
-      <div class="box">
-        <h3>Velocità</h3>
-        <p>Siti statici ottimizzati per caricamenti immediati su ogni dispositivo.</p>
-      </div>
-
-      <div class="box">
-        <h3>Design Premium</h3>
-        <p>Interfacce pulite, moderne e pensate per aumentare la percezione del valore.</p>
-      </div>
-
-      <div class="box">
-        <h3>Nessun Abbonamento</h3>
-        <p>Pagamento una tantum. Il sito è di proprietà del cliente, senza vincoli mensili.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <section>
-
-    <h2 class="section-title">
-      Semplicità che funziona
-    </h2>
-
-    <p class="section-text">
-      Molti servizi web complicano ciò che dovrebbe essere semplice.
-      Leadora nasce per eliminare la complessità e portare il focus su ciò che conta davvero:
-      la presenza online e la prima impressione.
-      <br><br>
-      Ogni sito viene progettato per essere chiaro, veloce e immediatamente comprensibile da qualsiasi utente.
+    <p class="text">
+      • Siti web veloci e moderni<br>
+      • Design premium su misura per il settore<br>
+      • Ottimizzazione mobile<br>
+      • Nessun canone mensile<br>
+      • Proprietà totale del sito
     </p>
 
   </section>
 
   <section class="cta">
 
-    <h2 class="section-title">
-      Vuoi una demo per la tua attività?
+    <h2 class="title">
+      Richiedi una demo personalizzata
     </h2>
 
-    <p class="section-text">
-      Possiamo creare una versione dimostrativa del tuo futuro sito già online e personalizzata per il tuo settore.
+    <p class="text">
+      Scrivici e realizzeremo una versione del tuo sito già pronta per la tua attività.
     </p>
 
-    <a href="mailto:leadora.services@gmail.com">
-      Contatta Leadora
+    <!-- EMAIL CON MESSAGGIO PRECOMPILATO -->
+    <a class="btn"
+       href="mailto:leadora.services@gmail.com?subject=Richiesta%20demo%20Leadora&body=Salve%20Leadora,%0A%0AVorrei%20ricevere%20una%20demo%20personalizzata%20per%20la%20mia%20attivit%C3%A0.%0A%0ALa%20mia%20attivit%C3%A0%20%C3%A8:%20_____%0A%0AI%20settori%20che%20trattate%20sono:%20B%26B,%20hotel,%20ristoranti,%20barber,%20estetica,%20studi%20professionali%20e%20altro.%0A%0AGrazie.">
+
+      Contatta ora
     </a>
 
-    <p class="section-text" style="margin-top:15px; font-size:0.9rem;">
-      Rispondiamo entro 24 ore — solo progetti selezionati.
+    <p class="text" style="margin-top:20px;font-size:0.9rem;">
+      Leadora realizza siti per B&B, hotel, ristoranti, barber shop, estetiste, studi medici, dentisti e attività locali.
+      <br><br>
+      Ogni settore ha un design dedicato pensato per massimizzare la percezione del tuo brand.
     </p>
 
   </section>
 
   <footer>
-    © 2026 Leadora — Siti Web Premium per Attività Locali
+    © 2026 Leadora — leadora.services@gmail.com
   </footer>
 
 </div>
 
 <script>
-  function openSite(){
-    document.getElementById('intro').style.display = 'none';
-    document.getElementById('mainSite').style.display = 'block';
-    window.scrollTo(0,0);
-  }
+function openSite(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('mainSite').style.display='block';
+}
 </script>
 
 </body>
