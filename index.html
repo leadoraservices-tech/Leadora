@@ -3,269 +3,968 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Leadora — Siti Web Premium per Attività Locali</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+
+    :root{
+      --bg:#0f1115;
+      --bg-soft:#171a22;
+      --card:rgba(255,255,255,0.05);
+      --stroke:rgba(255,255,255,0.08);
+
+      --text:#f5f7fb;
+      --muted:#a7adbb;
+
+      --primary:#8b5cf6;
+      --primary-soft:#a78bfa;
+
+      --shadow:0 20px 80px rgba(0,0,0,0.45);
+    }
+
     *{
       margin:0;
       padding:0;
       box-sizing:border-box;
     }
 
-    body{
-      font-family:'Inter',sans-serif;
-      background:#0f1115;
-      color:#f5f5f5;
-      overflow-x:hidden;
+    html{
+      scroll-behavior:smooth;
     }
 
-    a{text-decoration:none;color:inherit;}
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* BACKGROUND */
+
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      overflow:hidden;
+    }
+
+    .blur{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(90px);
+      opacity:.22;
+    }
+
+    .blur.one{
+      width:500px;
+      height:500px;
+      background:#8b5cf6;
+      top:-180px;
+      left:-120px;
+    }
+
+    .blur.two{
+      width:420px;
+      height:420px;
+      background:#5b7cff;
+      bottom:-180px;
+      right:-120px;
+    }
+
+    .noise{
+      position:absolute;
+      inset:0;
+      background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size:60px 60px;
+      mask-image:radial-gradient(circle at center, black 30%, transparent 100%);
+    }
+
+    /* LAYOUT */
+
+    .container{
+      width:min(1180px, calc(100% - 40px));
+      margin:auto;
+    }
+
+    section{
+      padding:120px 0;
+      position:relative;
+    }
+
+    /* NAV */
+
+    nav{
+      position:fixed;
+      top:22px;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(1180px, calc(100% - 24px));
+      z-index:100;
+    }
+
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 24px;
+      border:1px solid rgba(255,255,255,0.07);
+      background:rgba(15,17,21,0.65);
+      backdrop-filter:blur(18px);
+      border-radius:20px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    }
+
+    .logo{
+      font-size:1.2rem;
+      font-weight:800;
+      letter-spacing:-0.04em;
+    }
+
+    .logo span{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:28px;
+      color:#c8cdd8;
+      font-size:.95rem;
+    }
+
+    .nav-links a{
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:white;
+    }
 
     /* HERO */
+
     .hero{
       min-height:100vh;
       display:flex;
       align-items:center;
-      justify-content:center;
-      padding:60px 20px;
-      background:
-      radial-gradient(circle at top left,#1e2533 0%,transparent 40%),
-      radial-gradient(circle at bottom right,#2f1b48 0%,transparent 40%),
-      #0f1115;
+      position:relative;
+      padding-top:120px;
     }
 
-    .container{
-      max-width:1100px;
-      width:100%;
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:60px;
+      align-items:center;
     }
 
-    .card{
-      background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.08);
-      border-radius:26px;
-      padding:60px;
-      backdrop-filter: blur(12px);
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(139,92,246,0.12);
+      border:1px solid rgba(139,92,246,0.2);
+      color:#d8cbff;
+      font-size:.9rem;
+      margin-bottom:26px;
     }
 
-    .logo{
-      font-size:2.8rem;
-      font-weight:700;
-      margin-bottom:15px;
+    .dot{
+      width:8px;
+      height:8px;
+      background:var(--primary);
+      border-radius:50%;
+      box-shadow:0 0 18px var(--primary);
     }
 
-    .logo span{color:#8b5cf6;}
-
-    .subtitle{
-      color:#b8bcc8;
-      font-size:1.1rem;
-      line-height:1.8;
-      max-width:700px;
+    h1{
+      font-size:clamp(3rem, 7vw, 6.2rem);
+      line-height:.95;
+      letter-spacing:-0.06em;
+      max-width:760px;
     }
 
-    .highlight{color:#8b5cf6;font-weight:600;}
-
-    .cta-btn{
-      display:inline-block;
-      margin-top:30px;
-      padding:16px 26px;
-      border-radius:14px;
-      background:#8b5cf6;
-      font-weight:600;
-      transition:0.3s;
+    .gradient{
+      background:linear-gradient(135deg,#ffffff 0%, #b5b5ff 40%, #8b5cf6 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
     }
 
-    .cta-btn:hover{
-      background:#7347d8;
-    }
-
-    /* SECTIONS */
-    section{
-      padding:120px 8%;
-      border-top:1px solid rgba(255,255,255,0.05);
-    }
-
-    .title{
-      font-size:2.6rem;
-      max-width:900px;
-      margin-bottom:25px;
-      line-height:1.2;
-    }
-
-    .text{
-      color:#b8bcc8;
-      max-width:900px;
+    .hero-text{
+      margin-top:28px;
+      max-width:650px;
+      color:var(--muted);
       line-height:1.9;
+      font-size:1.08rem;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:16px;
+      margin-top:40px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:17px 26px;
+      border-radius:16px;
+      font-weight:600;
+      transition:.35s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,#8b5cf6,#7347d8);
+      color:white;
+      box-shadow:
+      0 10px 30px rgba(139,92,246,0.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:
+      0 16px 40px rgba(139,92,246,0.45);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.03);
+      color:#d5d9e2;
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.06);
+    }
+
+    /* SHOWCASE */
+
+    .showcase{
+      position:relative;
+    }
+
+    .showcase-card{
+      position:relative;
+      background:linear-gradient(
+      180deg,
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:30px;
+      overflow:hidden;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .window-top{
+      display:flex;
+      gap:10px;
+      margin-bottom:24px;
+    }
+
+    .window-top span{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#ffffff25;
+    }
+
+    .mini-site{
+      background:#10131a;
+      border-radius:24px;
+      padding:30px;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .mini-nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:60px;
+    }
+
+    .mini-logo{
+      font-weight:700;
+    }
+
+    .mini-logo span{
+      color:var(--primary);
+    }
+
+    .mini-button{
+      width:90px;
+      height:38px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#8b5cf6,#7347d8);
+    }
+
+    .mini-title{
+      width:75%;
+      height:22px;
+      border-radius:999px;
+      background:#ffffff;
+      margin-bottom:16px;
+    }
+
+    .mini-sub{
+      width:90%;
+      height:12px;
+      border-radius:999px;
+      background:#2a2e38;
+      margin-bottom:12px;
+    }
+
+    .mini-sub.small{
+      width:65%;
+    }
+
+    .mini-grid{
+      margin-top:50px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+
+    .mini-box{
+      height:130px;
+      border-radius:20px;
+      background:linear-gradient(180deg,#171b24,#12151d);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    /* CONTENT */
+
+    .section-title{
+      font-size:clamp(2rem,4vw,4rem);
+      line-height:1.05;
+      letter-spacing:-0.05em;
+      max-width:900px;
+      margin-bottom:24px;
+    }
+
+    .section-text{
+      color:var(--muted);
+      line-height:1.95;
+      max-width:860px;
       font-size:1.05rem;
     }
 
-    /* GRID */
+    /* CARDS */
+
     .grid{
+      margin-top:60px;
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-      gap:25px;
-      margin-top:50px;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:24px;
     }
 
-    .box{
-      background:#171a22;
-      padding:30px;
-      border-radius:18px;
+    .card{
+      position:relative;
+      padding:34px;
+      border-radius:24px;
+      background:linear-gradient(
+      180deg,
+      rgba(255,255,255,0.05),
+      rgba(255,255,255,0.02));
       border:1px solid rgba(255,255,255,0.06);
+      overflow:hidden;
+      transition:.4s ease;
     }
 
-    .box h3{
-      margin-bottom:10px;
-      font-size:1.2rem;
+    .card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(139,92,246,0.28);
+      box-shadow:0 18px 50px rgba(0,0,0,0.25);
     }
 
-    .box p{
-      color:#b8bcc8;
+    .card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      radial-gradient(circle at top right,
+      rgba(139,92,246,0.16),
+      transparent 45%);
+      pointer-events:none;
+    }
+
+    .number{
+      font-size:.9rem;
+      color:#8b5cf6;
+      margin-bottom:18px;
+      font-weight:700;
+    }
+
+    .card h3{
+      font-size:1.35rem;
+      margin-bottom:12px;
+      letter-spacing:-0.03em;
+    }
+
+    .card p{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    /* PROCESS */
+
+    .steps{
+      margin-top:60px;
+      display:grid;
+      gap:22px;
+    }
+
+    .step{
+      display:flex;
+      align-items:flex-start;
+      gap:20px;
+      padding:26px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .step-number{
+      min-width:52px;
+      height:52px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#8b5cf6,#7347d8);
+      font-weight:700;
+    }
+
+    .step h4{
+      font-size:1.15rem;
+      margin-bottom:8px;
+    }
+
+    .step p{
+      color:var(--muted);
       line-height:1.7;
-      font-size:0.95rem;
     }
 
     /* CTA */
+
     .cta{
+      padding-bottom:140px;
+    }
+
+    .cta-box{
+      position:relative;
+      overflow:hidden;
+      border-radius:36px;
+      padding:70px;
+      background:
+      radial-gradient(circle at top left,
+      rgba(139,92,246,0.25),
+      transparent 35%),
+      linear-gradient(135deg,#171b24,#12151d);
+      border:1px solid rgba(255,255,255,0.08);
       text-align:center;
-      background:linear-gradient(135deg,#1b1f2c,#241736);
+      box-shadow:var(--shadow);
+    }
+
+    .cta-box::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      linear-gradient(120deg,
+      transparent 30%,
+      rgba(255,255,255,0.03),
+      transparent 70%);
+      transform:translateX(-100%);
+      animation:shine 8s linear infinite;
+    }
+
+    @keyframes shine{
+      to{
+        transform:translateX(100%);
+      }
+    }
+
+    .contact-links{
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-top:36px;
+    }
+
+    .contact-link{
+      padding:16px 22px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.07);
+      transition:.3s;
+      color:#d6d9e4;
+    }
+
+    .contact-link:hover{
+      border-color:rgba(139,92,246,0.4);
+      background:rgba(139,92,246,0.08);
+      transform:translateY(-3px);
     }
 
     footer{
-      text-align:center;
-      padding:40px;
-      color:#777;
-      font-size:0.9rem;
       border-top:1px solid rgba(255,255,255,0.05);
+      padding:40px 20px;
+      text-align:center;
+      color:#7e8594;
+      font-size:.95rem;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:980px){
+
+      .hero-grid{
+        grid-template-columns:1fr;
+      }
+
+      .showcase{
+        order:-1;
+      }
+
+      .showcase-card{
+        max-width:650px;
+        margin:auto;
+      }
     }
 
     @media(max-width:768px){
-      .card{padding:35px;}
-      .title{font-size:2rem;}
+
+      nav{
+        top:14px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      section{
+        padding:90px 0;
+      }
+
+      .cta-box{
+        padding:42px 26px;
+      }
+
+      .card{
+        padding:28px;
+      }
+
+      .step{
+        flex-direction:column;
+      }
+
+      .hero{
+        padding-top:110px;
+      }
     }
+
   </style>
 </head>
 
 <body>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="container">
-    <div class="card">
+  <div class="bg">
+    <div class="blur one"></div>
+    <div class="blur two"></div>
+    <div class="noise"></div>
+  </div>
+
+  <!-- NAV -->
+
+  <nav>
+    <div class="nav-inner">
 
       <div class="logo">
         Lea<span>dora</span>
       </div>
 
-      <p class="subtitle">
-        Siti web premium per attività locali e professionisti che vogliono distinguersi online.
+      <div class="nav-links">
+        <a href="#services">Servizi</a>
+        <a href="#process">Processo</a>
+        <a href="#sectors">Settori</a>
+        <a href="#contact">Contatti</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <div class="hero-grid">
+
+        <div>
+
+          <div class="eyebrow">
+            <div class="dot"></div>
+            Design premium per attività locali
+          </div>
+
+          <h1>
+            Il sito web che
+            <span class="gradient">
+              aumenta la percezione
+            </span>
+            del tuo brand.
+          </h1>
+
+          <p class="hero-text">
+            Leadora realizza siti web statici premium per aziende,
+            professionisti e attività locali che vogliono distinguersi online
+            con un'immagine elegante, moderna e autorevole.
+            <br><br>
+            Nessun abbonamento. Nessuna struttura complicata.
+            Solo design di classe progettato per convertire.
+          </p>
+
+          <div class="hero-actions">
+
+            <a href="#contact" class="btn btn-primary">
+              Richiedi una demo
+            </a>
+
+            <a href="#services" class="btn btn-secondary">
+              Scopri di più
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- SHOWCASE -->
+
+        <div class="showcase">
+
+          <div class="showcase-card">
+
+            <div class="window-top">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="mini-site">
+
+              <div class="mini-nav">
+                <div class="mini-logo">
+                  Lea<span>dora</span>
+                </div>
+
+                <div class="mini-button"></div>
+              </div>
+
+              <div class="mini-title"></div>
+
+              <div class="mini-sub"></div>
+              <div class="mini-sub"></div>
+              <div class="mini-sub small"></div>
+
+              <div class="mini-grid">
+
+                <div class="mini-box"></div>
+                <div class="mini-box"></div>
+                <div class="mini-box"></div>
+                <div class="mini-box"></div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VALUE -->
+
+  <section>
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Il tuo sito non è tecnologia.
+        <br>
+        È la prima impressione del tuo business.
+      </h2>
+
+      <p class="section-text">
+        Le persone decidono in pochi secondi se fidarsi oppure no.
+        Un design mediocre abbassa immediatamente la percezione del tuo brand,
+        indipendentemente dalla qualità del servizio che offri.
         <br><br>
-        <span class="highlight">Nessun abbonamento. Nessuna complessità. Solo design che aumenta la percezione del tuo brand.</span>
+        Leadora crea esperienze digitali eleganti, veloci e curate nei dettagli,
+        progettate per trasmettere valore, autorevolezza e professionalità
+        fin dal primo impatto.
       </p>
 
-      <a class="cta-btn"
-         href="#contact">
-         Richiedi una demo
-      </a>
-
-    </div>
-  </div>
-</div>
-
-<!-- VALUE -->
-<section>
-  <h1 class="title">
-    Il tuo sito non è tecnologia.<br>
-    È la prima impressione del tuo business.
-  </h1>
-
-  <p class="text">
-    Le persone giudicano la tua attività in pochi secondi.
-    Se il tuo sito non trasmette valore immediato, perdi clienti prima ancora che ti contattino.
-    <br><br>
-    Leadora crea siti statici premium progettati per trasformare una semplice visita in fiducia immediata.
-  </p>
-</section>
-
-<!-- SERVICES -->
-<section>
-  <h2 class="title">Cosa facciamo</h2>
-
-  <div class="grid">
-
-    <div class="box">
-      <h3>Siti Statici Premium</h3>
-      <p>Veloci, moderni e ottimizzati per mobile. Nessuna complessità inutile.</p>
     </div>
 
-    <div class="box">
-      <h3>Design su misura</h3>
-      <p>Ogni settore ha uno stile dedicato per massimizzare la percezione del brand.</p>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Design premium.
+        <br>
+        Struttura semplice.
+      </h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <div class="number">01</div>
+
+          <h3>Siti Statici Premium</h3>
+
+          <p>
+            Esperienze veloci, fluide e ottimizzate per ogni dispositivo.
+            Nessuna complessità inutile, solo performance e design.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="number">02</div>
+
+          <h3>Design su misura</h3>
+
+          <p>
+            Ogni attività comunica in modo diverso.
+            Lo stile viene progettato per valorizzare il tuo settore
+            e aumentare la percezione del brand.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="number">03</div>
+
+          <h3>Zero abbonamenti</h3>
+
+          <p>
+            Nessun costo mensile nascosto.
+            Paghi una volta e il sito resta tuo,
+            con una struttura pulita e professionale.
+          </p>
+
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="box">
-      <h3>Zero abbonamenti</h3>
-      <p>Paghi una volta. Il sito è tuo per sempre, senza costi mensili nascosti.</p>
+  </section>
+
+  <!-- PROCESS -->
+
+  <section id="process">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Un processo semplice,
+        pensato per essere rapido.
+      </h2>
+
+      <div class="steps">
+
+        <div class="step">
+
+          <div class="step-number">1</div>
+
+          <div>
+            <h4>Analisi della tua attività</h4>
+            <p>
+              Raccogliamo informazioni sul tuo business,
+              sul target e sul tipo di immagine che vuoi comunicare.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">2</div>
+
+          <div>
+            <h4>Creazione della demo</h4>
+            <p>
+              Realizziamo una versione personalizzata del sito
+              già progettata sulla tua attività.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">3</div>
+
+          <div>
+            <h4>Ottimizzazione finale</h4>
+            <p>
+              Rifiniamo design, testi e dettagli visivi
+              per ottenere un risultato premium e coerente.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">4</div>
+
+          <div>
+            <h4>Pubblicazione online</h4>
+            <p>
+              Il sito viene pubblicato e ottimizzato
+              per garantire velocità e massima qualità visiva.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
 
-  </div>
-</section>
+  </section>
 
-<!-- PROCESS -->
-<section>
-  <h2 class="title">Come lavoriamo</h2>
+  <!-- SECTORS -->
 
-  <p class="text">
-    1. Riceviamo informazioni sulla tua attività<br>
-    2. Costruiamo una demo personalizzata<br>
-    3. Ottimizziamo design e contenuti<br>
-    4. Pubblicazione online del sito<br>
-    <br>
-    Il tutto in tempi rapidi, senza processi complicati.
-  </p>
-</section>
+  <section id="sectors">
 
-<!-- SECTORS -->
-<section>
-  <h2 class="title">Settori supportati</h2>
+    <div class="container">
 
-  <div class="grid">
+      <h2 class="section-title">
+        Settori che valorizziamo.
+      </h2>
 
-    <div class="box"><h3>B&B e Hotel</h3><p>Design cinematico e immersivo.</p></div>
-    <div class="box"><h3>Ristoranti</h3><p>Focus su menu e prenotazioni.</p></div>
-    <div class="box"><h3>Barber & Beauty</h3><p>Stile moderno e aggressivo.</p></div>
-    <div class="box"><h3>Studi professionali</h3><p>Design pulito e autorevole.</p></div>
-    <div class="box"><h3>Medici & dentisti</h3><p>Massima fiducia e semplicità.</p></div>
-    <div class="box"><h3>Creativi</h3><p>Portfolio premium e minimal.</p></div>
+      <div class="grid">
 
-  </div>
-</section>
+        <div class="card">
+          <h3>B&B & Hotel</h3>
+          <p>Design immersivi e cinematici pensati per aumentare prenotazioni e percezione premium.</p>
+        </div>
 
-<!-- CTA -->
-<section class="cta" id="contact">
+        <div class="card">
+          <h3>Ristoranti</h3>
+          <p>Esperienze visive eleganti con focus su menu, atmosfera e prenotazioni.</p>
+        </div>
 
-  <h2 class="title">Richiedi una demo personalizzata</h2>
+        <div class="card">
+          <h3>Barber & Beauty</h3>
+          <p>Immagine moderna, forte e distintiva per attività orientate allo stile.</p>
+        </div>
 
-  <p class="text">
-    Scrivici e realizzeremo una versione del tuo sito già pronta per la tua attività.
-  </p>
+        <div class="card">
+          <h3>Studi professionali</h3>
+          <p>Minimalismo autorevole e struttura chiara per trasmettere fiducia immediata.</p>
+        </div>
 
-  <a class="cta-btn"
-     href="mailto:leadora.services@gmail.com?subject=Richiesta%20demo%20Leadora&body=Salve%20Leadora,%0A%0AVorrei%20ricevere%20una%20demo%20per%20la%20mia%20attivit%C3%A0.%0A%0ALa%20mia%20attivit%C3%A0%20%C3%A8:%20_____%0A%0AGrazie.">
-     Contatta Leadora
-  </a>
+        <div class="card">
+          <h3>Medici & Dentisti</h3>
+          <p>Interfacce semplici e rassicuranti progettate per aumentare credibilità.</p>
+        </div>
 
-  <p class="text" style="margin-top:20px;font-size:0.9rem;">
-    Risposta entro 24 ore — selezione progetti attivi.
-  </p>
+        <div class="card">
+          <h3>Creativi</h3>
+          <p>Portfolio premium e identità visive pulite che mettono il lavoro al centro.</p>
+        </div>
 
-</section>
+      </div>
 
-<footer>
-  © 2026 Leadora — leadora.services@gmail.com
-</footer>
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta" id="contact">
+
+    <div class="container">
+
+      <div class="cta-box">
+
+        <h2 class="section-title" style="margin:auto;">
+          Richiedi una demo personalizzata
+        </h2>
+
+        <p class="section-text" style="margin:24px auto 0;">
+          Scrivici e realizzeremo una versione premium
+          già progettata per la tua attività.
+        </p>
+
+        <div class="contact-links">
+
+          <a
+            class="contact-link"
+            href="mailto:leadora.services@gmail.com?subject=Richiesta%20demo%20Leadora">
+            ✉️ leadora.services@gmail.com
+          </a>
+
+          <a
+            class="contact-link"
+            href="https://instagram.com/leadora.services"
+            target="_blank">
+            📸 @leadora.services
+          </a>
+
+        </div>
+
+        <p class="section-text"
+           style="margin:28px auto 0;font-size:.92rem;">
+          Risposta entro 24 ore — selezione progetti attivi.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Leadora — Design premium per attività locali
+  </footer>
 
 </body>
 </html>
