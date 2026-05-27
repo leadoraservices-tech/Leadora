@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leadora — Presenza Digitale Premium</title>
+  <title>Leadora — Siti Web Premium per Attività Locali</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,81 +19,115 @@
       font-family:'Inter',sans-serif;
       background:#0f1115;
       color:#f5f5f5;
+      overflow-x:hidden;
     }
 
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
+    a{text-decoration:none;color:inherit;}
 
+    /* HERO */
     .hero{
       min-height:100vh;
       display:flex;
-      justify-content:center;
       align-items:center;
-      padding:40px;
+      justify-content:center;
+      padding:60px 20px;
       background:
-      radial-gradient(circle at top left,#1e2533 0%,transparent 35%),
-      radial-gradient(circle at bottom right,#2f1b48 0%,transparent 35%),
+      radial-gradient(circle at top left,#1e2533 0%,transparent 40%),
+      radial-gradient(circle at bottom right,#2f1b48 0%,transparent 40%),
       #0f1115;
     }
 
-    .card{
+    .container{
+      max-width:1100px;
       width:100%;
-      max-width:720px;
+    }
+
+    .card{
       background:rgba(255,255,255,0.04);
       border:1px solid rgba(255,255,255,0.08);
-      border-radius:24px;
-      padding:50px;
+      border-radius:26px;
+      padding:60px;
       backdrop-filter: blur(12px);
     }
 
     .logo{
-      font-size:2.5rem;
+      font-size:2.8rem;
       font-weight:700;
-      margin-bottom:10px;
+      margin-bottom:15px;
     }
 
     .logo span{color:#8b5cf6;}
 
     .subtitle{
       color:#b8bcc8;
-      margin-bottom:35px;
-      line-height:1.6;
+      font-size:1.1rem;
+      line-height:1.8;
+      max-width:700px;
     }
 
-    .highlight{
-      color:#8b5cf6;
-      font-weight:600;
-    }
+    .highlight{color:#8b5cf6;font-weight:600;}
 
-    .btn{
+    .cta-btn{
       display:inline-block;
-      padding:14px 22px;
+      margin-top:30px;
+      padding:16px 26px;
       border-radius:14px;
       background:#8b5cf6;
-      color:white;
       font-weight:600;
-      margin-top:10px;
+      transition:0.3s;
     }
 
+    .cta-btn:hover{
+      background:#7347d8;
+    }
+
+    /* SECTIONS */
     section{
-      padding:110px 8%;
+      padding:120px 8%;
       border-top:1px solid rgba(255,255,255,0.05);
     }
 
     .title{
-      font-size:2.4rem;
+      font-size:2.6rem;
       max-width:900px;
-      margin-bottom:20px;
+      margin-bottom:25px;
+      line-height:1.2;
     }
 
     .text{
       color:#b8bcc8;
       max-width:900px;
-      line-height:1.8;
+      line-height:1.9;
+      font-size:1.05rem;
     }
 
+    /* GRID */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .box{
+      background:#171a22;
+      padding:30px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .box h3{
+      margin-bottom:10px;
+      font-size:1.2rem;
+    }
+
+    .box p{
+      color:#b8bcc8;
+      line-height:1.7;
+      font-size:0.95rem;
+    }
+
+    /* CTA */
     .cta{
       text-align:center;
       background:linear-gradient(135deg,#1b1f2c,#241736);
@@ -102,107 +136,136 @@
     footer{
       text-align:center;
       padding:40px;
-      color:#888;
+      color:#777;
       font-size:0.9rem;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    @media(max-width:768px){
+      .card{padding:35px;}
+      .title{font-size:2rem;}
     }
   </style>
 </head>
 
 <body>
 
-<div class="hero" id="intro">
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="card">
 
-  <div class="card">
+      <div class="logo">
+        Lea<span>dora</span>
+      </div>
 
-    <div class="logo">
-      Lea<span>dora</span>
+      <p class="subtitle">
+        Siti web premium per attività locali e professionisti che vogliono distinguersi online.
+        <br><br>
+        <span class="highlight">Nessun abbonamento. Nessuna complessità. Solo design che aumenta la percezione del tuo brand.</span>
+      </p>
+
+      <a class="cta-btn"
+         href="#contact">
+         Richiedi una demo
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- VALUE -->
+<section>
+  <h1 class="title">
+    Il tuo sito non è tecnologia.<br>
+    È la prima impressione del tuo business.
+  </h1>
+
+  <p class="text">
+    Le persone giudicano la tua attività in pochi secondi.
+    Se il tuo sito non trasmette valore immediato, perdi clienti prima ancora che ti contattino.
+    <br><br>
+    Leadora crea siti statici premium progettati per trasformare una semplice visita in fiducia immediata.
+  </p>
+</section>
+
+<!-- SERVICES -->
+<section>
+  <h2 class="title">Cosa facciamo</h2>
+
+  <div class="grid">
+
+    <div class="box">
+      <h3>Siti Statici Premium</h3>
+      <p>Veloci, moderni e ottimizzati per mobile. Nessuna complessità inutile.</p>
     </div>
 
-    <p class="subtitle">
-      Presenza digitale premium per attività locali e professionisti.<br><br>
-      <span class="highlight">
-        Nessun abbonamento. Nessuna complessità. Solo siti web che valorizzano il tuo business.
-      </span>
-    </p>
+    <div class="box">
+      <h3>Design su misura</h3>
+      <p>Ogni settore ha uno stile dedicato per massimizzare la percezione del brand.</p>
+    </div>
 
-    <a href="#" class="btn" onclick="openSite()">Scopri Leadora</a>
+    <div class="box">
+      <h3>Zero abbonamenti</h3>
+      <p>Paghi una volta. Il sito è tuo per sempre, senza costi mensili nascosti.</p>
+    </div>
 
   </div>
+</section>
 
-</div>
+<!-- PROCESS -->
+<section>
+  <h2 class="title">Come lavoriamo</h2>
 
-<div id="mainSite" style="display:none;">
+  <p class="text">
+    1. Riceviamo informazioni sulla tua attività<br>
+    2. Costruiamo una demo personalizzata<br>
+    3. Ottimizziamo design e contenuti<br>
+    4. Pubblicazione online del sito<br>
+    <br>
+    Il tutto in tempi rapidi, senza processi complicati.
+  </p>
+</section>
 
-  <section>
+<!-- SECTORS -->
+<section>
+  <h2 class="title">Settori supportati</h2>
 
-    <h1 class="title">
-      Il tuo sito non è un servizio tecnico.<br>
-      È la tua immagine online.
-    </h1>
+  <div class="grid">
 
-    <p class="text">
-      Leadora crea siti statici premium progettati per attività locali e professionisti.
-      L’obiettivo è semplice: trasmettere credibilità immediata.
-      <br><br>
-      Nessun abbonamento, nessuna piattaforma complicata.
-      Solo design moderno e performance elevate.
-    </p>
+    <div class="box"><h3>B&B e Hotel</h3><p>Design cinematico e immersivo.</p></div>
+    <div class="box"><h3>Ristoranti</h3><p>Focus su menu e prenotazioni.</p></div>
+    <div class="box"><h3>Barber & Beauty</h3><p>Stile moderno e aggressivo.</p></div>
+    <div class="box"><h3>Studi professionali</h3><p>Design pulito e autorevole.</p></div>
+    <div class="box"><h3>Medici & dentisti</h3><p>Massima fiducia e semplicità.</p></div>
+    <div class="box"><h3>Creativi</h3><p>Portfolio premium e minimal.</p></div>
 
-  </section>
+  </div>
+</section>
 
-  <section>
+<!-- CTA -->
+<section class="cta" id="contact">
 
-    <h2 class="title">
-      Cosa ottieni
-    </h2>
+  <h2 class="title">Richiedi una demo personalizzata</h2>
 
-    <p class="text">
-      • Siti web veloci e moderni<br>
-      • Design premium su misura per il settore<br>
-      • Ottimizzazione mobile<br>
-      • Nessun canone mensile<br>
-      • Proprietà totale del sito
-    </p>
+  <p class="text">
+    Scrivici e realizzeremo una versione del tuo sito già pronta per la tua attività.
+  </p>
 
-  </section>
+  <a class="cta-btn"
+     href="mailto:leadora.services@gmail.com?subject=Richiesta%20demo%20Leadora&body=Salve%20Leadora,%0A%0AVorrei%20ricevere%20una%20demo%20per%20la%20mia%20attivit%C3%A0.%0A%0ALa%20mia%20attivit%C3%A0%20%C3%A8:%20_____%0A%0AGrazie.">
+     Contatta Leadora
+  </a>
 
-  <section class="cta">
+  <p class="text" style="margin-top:20px;font-size:0.9rem;">
+    Risposta entro 24 ore — selezione progetti attivi.
+  </p>
 
-    <h2 class="title">
-      Richiedi una demo personalizzata
-    </h2>
+</section>
 
-    <p class="text">
-      Scrivici e realizzeremo una versione del tuo sito già pronta per la tua attività.
-    </p>
-
-    <!-- EMAIL CON MESSAGGIO PRECOMPILATO -->
-    <a class="btn"
-       href="mailto:leadora.services@gmail.com?subject=Richiesta%20demo%20Leadora&body=Salve%20Leadora,%0A%0AVorrei%20ricevere%20una%20demo%20personalizzata%20per%20la%20mia%20attivit%C3%A0.%0A%0ALa%20mia%20attivit%C3%A0%20%C3%A8:%20_____%0A%0AI%20settori%20che%20trattate%20sono:%20B%26B,%20hotel,%20ristoranti,%20barber,%20estetica,%20studi%20professionali%20e%20altro.%0A%0AGrazie.">
-
-      Contatta ora
-    </a>
-
-    <p class="text" style="margin-top:20px;font-size:0.9rem;">
-      Leadora realizza siti per B&B, hotel, ristoranti, barber shop, estetiste, studi medici, dentisti e attività locali.
-      <br><br>
-      Ogni settore ha un design dedicato pensato per massimizzare la percezione del tuo brand.
-    </p>
-
-  </section>
-
-  <footer>
-    © 2026 Leadora — leadora.services@gmail.com
-  </footer>
-
-</div>
-
-<script>
-function openSite(){
-  document.getElementById('intro').style.display='none';
-  document.getElementById('mainSite').style.display='block';
-}
-</script>
+<footer>
+  © 2026 Leadora — leadora.services@gmail.com
+</footer>
 
 </body>
 </html>
